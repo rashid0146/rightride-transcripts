@@ -1,0 +1,317 @@
+{
+ "video_id": "S7RFoTKBuq8",
+ "engine": "faster-whisper large-v3 int8",
+ "language": "ur",
+ "duration_s": 526.9,
+ "prompt": "الیکٹرک اسکوٹی، بیٹری، چارجنگ، رینج، کلومیٹر، Evee, Yadea, Metro, Vlektra, Jolta, Okla, Crown, Jinpeng, Revoo, Eveon, United, lithium, graphene, km, warranty, showroom.",
+ "segments": [
+  {
+   "start": 7.1,
+   "end": 8.5,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.382,
+   "no_speech_prob": 0.444,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 7.1,
+     "end": 8.5,
+     "p": 0.871
+    }
+   ]
+  },
+  {
+   "start": 57.96,
+   "end": 59.36,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.245,
+   "no_speech_prob": 0.712,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 57.96,
+     "end": 59.36,
+     "p": 0.857
+    }
+   ]
+  },
+  {
+   "start": 88.12,
+   "end": 89.52,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.279,
+   "no_speech_prob": 0.648,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 88.12,
+     "end": 89.52,
+     "p": 0.861
+    }
+   ]
+  },
+  {
+   "start": 118.46,
+   "end": 119.86,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.29,
+   "no_speech_prob": 0.764,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 118.46,
+     "end": 119.86,
+     "p": 0.87
+    }
+   ]
+  },
+  {
+   "start": 148.0,
+   "end": 149.4,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.259,
+   "no_speech_prob": 0.717,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 148.0,
+     "end": 149.4,
+     "p": 0.859
+    }
+   ]
+  },
+  {
+   "start": 175.36,
+   "end": 176.76,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.23,
+   "no_speech_prob": 0.656,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 175.36,
+     "end": 176.76,
+     "p": 0.857
+    }
+   ]
+  },
+  {
+   "start": 208.46,
+   "end": 209.86,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.259,
+   "no_speech_prob": 0.691,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 208.46,
+     "end": 209.86,
+     "p": 0.845
+    }
+   ]
+  },
+  {
+   "start": 227.6,
+   "end": 229.0,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.203,
+   "no_speech_prob": 0.762,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 227.6,
+     "end": 229.0,
+     "p": 0.865
+    }
+   ]
+  },
+  {
+   "start": 268.12,
+   "end": 269.0,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.226,
+   "no_speech_prob": 0.695,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 268.12,
+     "end": 269.0,
+     "p": 0.896
+    }
+   ]
+  },
+  {
+   "start": 298.58,
+   "end": 299.98,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.244,
+   "no_speech_prob": 0.715,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 298.58,
+     "end": 299.98,
+     "p": 0.895
+    }
+   ]
+  },
+  {
+   "start": 326.84,
+   "end": 328.24,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.264,
+   "no_speech_prob": 0.697,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 326.84,
+     "end": 328.24,
+     "p": 0.883
+    }
+   ]
+  },
+  {
+   "start": 358.28,
+   "end": 359.68,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.228,
+   "no_speech_prob": 0.735,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 358.28,
+     "end": 359.68,
+     "p": 0.862
+    }
+   ]
+  },
+  {
+   "start": 388.4,
+   "end": 389.8,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.268,
+   "no_speech_prob": 0.511,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 388.4,
+     "end": 389.8,
+     "p": 0.856
+    }
+   ]
+  },
+  {
+   "start": 418.58,
+   "end": 419.98,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.23,
+   "no_speech_prob": 0.542,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 418.58,
+     "end": 419.98,
+     "p": 0.863
+    }
+   ]
+  },
+  {
+   "start": 447.94,
+   "end": 449.34,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.292,
+   "no_speech_prob": 0.508,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 447.94,
+     "end": 449.34,
+     "p": 0.869
+    }
+   ]
+  },
+  {
+   "start": 478.54,
+   "end": 479.94,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.256,
+   "no_speech_prob": 0.612,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 478.54,
+     "end": 479.94,
+     "p": 0.871
+    }
+   ]
+  },
+  {
+   "start": 507.92,
+   "end": 509.32,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.25,
+   "no_speech_prob": 0.566,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 507.92,
+     "end": 509.32,
+     "p": 0.853
+    }
+   ]
+  },
+  {
+   "start": 523.82,
+   "end": 525.22,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.19,
+   "no_speech_prob": 0.668,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 523.82,
+     "end": 525.22,
+     "p": 0.832
+    }
+   ]
+  }
+ ],
+ "gaps_filled": true,
+ "no_speech": false
+}
