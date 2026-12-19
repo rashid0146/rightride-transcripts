@@ -21,11 +21,11 @@ jobs:
       ids: ${{ steps.ids.outputs.ids }}
     steps:
       - uses: actions/checkout@v4
-      # Videos already transcribed are left out, so a batch can be rerun safely.
+      # Videos already fully done (pass 1 + pass 2) are left out, so a batch can be rerun safely.
       - id: ids
         run: |
           ids=$(gh release view "$RELEASE" --json assets --jq '.assets[].name' | sed -n 's/\.m4a\.enc$//p' \
-                | while read id; do [ -f "transcripts/whisper/$id.json" ] || echo "$id"; done | jq -Rcn '[inputs]')
+                | while read id; do grep -qs '"gaps_filled": true' "transcripts/whisper/$id.json" || echo "$id"; done | jq -Rcn '[inputs]')
           echo "ids=$ids" >> "$GITHUB_OUTPUT"; echo "$ids"
   transcribe:
     needs: list

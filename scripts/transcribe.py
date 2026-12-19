@@ -3,6 +3,9 @@
 Usage: python scripts/transcribe.py audio/*.m4a   (file name = YouTube video id)
 Writes transcripts/whisper/<video id>.json: every segment with its timestamps and Whisper's
 own confidence numbers, so weak lines can be flagged for the human checker.
+Pass 2 re-transcribes every gap of more than GAP seconds with the silence filters off, because pass 1
+silently dropped ~12 s stretches of real speech (pilot ZEKv-MN-Qoc: the top-speed answer). Pass-2 lines are
+marked "pass": 2 so the checker looks at them.
 """
 import json, os, pathlib, subprocess, sys
 import numpy as np
@@ -23,31 +26,64 @@ def load(path):
     return np.frombuffer(raw, np.float32)
 
 
+GAP = 3.0  # seconds without a segment that pass 2 re-checks
+
+
+def gaps(segs, duration):
+    """(start, end) of every stretch longer than GAP with no segment, including before the first and after the last."""
+    edges = [0.0] + [x for s in segs for x in (s["start"], s["end"])] + [duration]
+    return [(a, b) for a, b in zip(edges[::2], edges[1::2]) if b - a > GAP]
+
+
+assert gaps([{"start": 1, "end": 5}, {"start": 12, "end": 20}], 21) == [(5, 12)]
+
+
+def seg_dict(s, offset=0.0, pass_no=1):
+    return {
+        "start": round(s.start + offset, 2), "end": round(s.end + offset, 2), "text": s.text.strip(), "pass": pass_no,
+        "avg_logprob": round(s.avg_logprob, 3), "no_speech_prob": round(s.no_speech_prob, 3),
+        "compression_ratio": round(s.compression_ratio, 2),
+        "words": [{"w": w.word, "start": round(w.start + offset, 2), "end": round(w.end + offset, 2), "p": round(w.probability, 3)}
+                  for w in (s.words or [])],
+    }
+
+
+def fill_gaps(audio, segs, duration):
+    added = []
+    for a, b in gaps(segs, duration):
+        lo = max(0.0, a - 0.5)
+        part, _ = model.transcribe(
+            audio[int(lo * 16000):int((b + 0.5) * 16000)], language="ur", beam_size=5,
+            vad_filter=False, no_speech_threshold=None,  # the filters that dropped real speech in pass 1
+            word_timestamps=True, condition_on_previous_text=False, initial_prompt=PROMPT)
+        added += [seg_dict(s, lo, 2) for s in part if s.text.strip()]
+    print("pass 2:", len(gaps(segs, duration)), "gaps,", len(added), "segments added", flush=True)
+    return sorted(segs + added, key=lambda s: s["start"])
+
+
 print("loading model", flush=True)
 model = WhisperModel(MODEL, device="cpu", compute_type="int8", cpu_threads=os.cpu_count())
 print("model loaded", flush=True)
 OUT.mkdir(parents=True, exist_ok=True)
 for path in map(pathlib.Path, sys.argv[1:]):
     dest = OUT / f"{path.stem}.json"
-    if dest.exists():
+    doc = json.loads(dest.read_text(encoding="utf-8")) if dest.exists() else None
+    if doc and doc.get("gaps_filled"):
         print("skip (done)", path.stem)
         continue
-    segments, info = model.transcribe(
-        load(path), language="ur", task="transcribe", beam_size=5,
-        vad_filter=True, word_timestamps=True,
-        condition_on_previous_text=False,  # stops one misheard line from snowballing into loops
-        initial_prompt=PROMPT)
-    print("transcribing", path.stem, flush=True)
-    segs = [{
-        "start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip(),
-        "avg_logprob": round(s.avg_logprob, 3), "no_speech_prob": round(s.no_speech_prob, 3),
-        "compression_ratio": round(s.compression_ratio, 2),
-        "words": [{"w": w.word, "start": round(w.start, 2), "end": round(w.end, 2), "p": round(w.probability, 3)}
-                  for w in (s.words or [])],
-    } for s in segments]
-    assert segs, f"no speech found in {path.name}"
-    dest.write_text(json.dumps({
-        "video_id": path.stem, "engine": f"faster-whisper {MODEL} int8", "language": info.language,
-        "duration_s": round(info.duration, 1), "prompt": PROMPT, "segments": segs,
-    }, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("done", path.stem, len(segs), "segments")
+    audio = load(path)
+    if not doc:  # pass 1 (a file without gaps_filled already has it: run pass 2 only)
+        print("transcribing", path.stem, flush=True)
+        segments, info = model.transcribe(
+            audio, language="ur", task="transcribe", beam_size=5,
+            vad_filter=True, word_timestamps=True,
+            condition_on_previous_text=False,  # stops one misheard line from snowballing into loops
+            initial_prompt=PROMPT)
+        segs = [seg_dict(s) for s in segments]
+        assert segs, f"no speech found in {path.name}"
+        doc = {"video_id": path.stem, "engine": f"faster-whisper {MODEL} int8", "language": info.language,
+               "duration_s": round(info.duration, 1), "prompt": PROMPT, "segments": segs}
+    doc["segments"] = fill_gaps(audio, doc["segments"], doc["duration_s"])
+    doc["gaps_filled"] = True
+    dest.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("done", path.stem, len(doc["segments"]), "segments")
