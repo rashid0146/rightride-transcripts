@@ -1,0 +1,62 @@
+{
+ "video_id": "YVmjPdx9hyA",
+ "engine": "faster-whisper large-v3 int8",
+ "language": "ur",
+ "duration_s": 50.1,
+ "prompt": "الیکٹرک اسکوٹی، بیٹری، چارجنگ، رینج، کلومیٹر، Evee, Yadea, Metro, Vlektra, Jolta, Okla, Crown, Jinpeng, Revoo, Eveon, United, lithium, graphene, km, warranty, showroom.",
+ "segments": [
+  {
+   "start": 1.68,
+   "end": 2.68,
+   "text": "موسیقی",
+   "pass": 1,
+   "avg_logprob": -0.371,
+   "no_speech_prob": 0.342,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 1.68,
+     "end": 2.68,
+     "p": 0.64
+    }
+   ]
+  },
+  {
+   "start": 19.64,
+   "end": 21.04,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.462,
+   "no_speech_prob": 0.449,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 19.64,
+     "end": 21.04,
+     "p": 0.844
+    }
+   ]
+  },
+  {
+   "start": 40.1,
+   "end": 41.5,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.104,
+   "no_speech_prob": 0.371,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 40.1,
+     "end": 41.5,
+     "p": 0.845
+    }
+   ]
+  }
+ ],
+ "gaps_filled": true,
+ "no_speech": false
+}
