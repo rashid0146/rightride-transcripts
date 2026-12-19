@@ -29,7 +29,7 @@ def load(path):
 
 
 GAP = 3.0  # seconds without a segment that pass 2 re-checks
-SLOW = 1.2  # words per second below which a 6 s+ segment is re-checked
+SLOW = 1.5  # words per second below which a 6 s+ segment is re-checked
 
 
 def gaps(segs, duration):
