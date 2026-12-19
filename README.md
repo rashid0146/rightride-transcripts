@@ -12,4 +12,7 @@ Machine transcripts of Pakistani electric-scooter **owner interviews** on YouTub
 3. `gh release create audio-batch-N --prerelease --notes "Encrypted audio for transcription" *.m4a.enc`
 4. Actions → Transcribe → Run workflow, release `audio-batch-N`. Videos already in `transcripts/whisper/` are skipped. The save job commits all finished transcripts in one commit.
 
-Speed (2026-12-19): about 4.9 minutes per audio minute on a 2-core runner; public runners have 4 cores.
+Speed (2026-12-19, pilot ZEKv-MN-Qoc, 19 min): pass 1 took 59 min on a 4-core public runner (93 min on a 2-core private one); pass 2 about 4 min. With 20 jobs at once, the 162 owner videos (~27 h) should take roughly 5–8 hours.
+
+## Two passes
+Pass 1 (Whisper with its voice-activity and silence filters) dropped real speech in the pilot: four ~12 s gaps, and stretches hidden under one word stretched over 10 s. Pass 2 re-transcribes every gap over 3 s and every segment under 1.5 words a second (normal is ~3.5) with those filters off, keeping its text only if it has more words. Pass-2 lines carry `"pass": 2`; check them first, especially those with `avg_logprob` below −1 (likely garbled). A file with `"gaps_filled": true` is done; set it to false to rerun pass 2 only.
