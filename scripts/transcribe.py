@@ -100,10 +100,11 @@ for path in map(pathlib.Path, sys.argv[1:]):
             condition_on_previous_text=False,  # stops one misheard line from snowballing into loops
             initial_prompt=PROMPT)
         segs = [seg_dict(s) for s in segments]
-        assert segs, f"no speech found in {path.name}"
+        # no assert: pass 1 found no speech in riding/music videos (batch 2); pass 2 still checks the whole video
         doc = {"video_id": path.stem, "engine": f"faster-whisper {MODEL} int8", "language": info.language,
                "duration_s": round(info.duration, 1), "prompt": PROMPT, "segments": segs}
     doc["segments"] = fill_gaps(audio, doc["segments"], doc["duration_s"])
     doc["gaps_filled"] = True
+    doc["no_speech"] = not doc["segments"]
     dest.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     print("done", path.stem, len(doc["segments"]), "segments")
