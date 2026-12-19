@@ -4,8 +4,10 @@ Usage: python scripts/transcribe.py audio/*.m4a   (file name = YouTube video id)
 Writes transcripts/whisper/<video id>.json: every segment with its timestamps and Whisper's
 own confidence numbers, so weak lines can be flagged for the human checker.
 Pass 2 re-transcribes every gap of more than GAP seconds with the silence filters off, because pass 1
-silently dropped ~12 s stretches of real speech (pilot ZEKv-MN-Qoc: the top-speed answer). Pass-2 lines are
-marked "pass": 2 so the checker looks at them.
+silently dropped ~12 s stretches of real speech (pilot ZEKv-MN-Qoc: the top-speed answer). It also re-runs
+"slow" segments (under SLOW words a second over 6+ s; normal speech is ~3.5), where Whisper stretched one word over
+the dropped speech (pilot, 0:57), and keeps the pass-2 text only if it has more words. Pass-2 lines are marked
+"pass": 2 so the checker looks at them.
 """
 import json, os, pathlib, subprocess, sys
 import numpy as np
@@ -27,6 +29,7 @@ def load(path):
 
 
 GAP = 3.0  # seconds without a segment that pass 2 re-checks
+SLOW = 1.2  # words per second below which a 6 s+ segment is re-checked
 
 
 def gaps(segs, duration):
@@ -35,7 +38,13 @@ def gaps(segs, duration):
     return [(a, b) for a, b in zip(edges[::2], edges[1::2]) if b - a > GAP]
 
 
+def is_slow(s):
+    d = s["end"] - s["start"]
+    return d > 6 and len(s["words"]) / d < SLOW
+
+
 assert gaps([{"start": 1, "end": 5}, {"start": 12, "end": 20}], 21) == [(5, 12)]
+assert is_slow({"start": 0, "end": 10, "words": [0] * 5}) and not is_slow({"start": 0, "end": 10, "words": [0] * 30})
 
 
 def seg_dict(s, offset=0.0, pass_no=1):
@@ -48,17 +57,28 @@ def seg_dict(s, offset=0.0, pass_no=1):
     }
 
 
+def redo(audio, a, b):
+    lo = max(0.0, a - 0.5)
+    part, _ = model.transcribe(
+        audio[int(lo * 16000):int((b + 0.5) * 16000)], language="ur", beam_size=5,
+        vad_filter=False, no_speech_threshold=None,  # the filters that dropped real speech in pass 1
+        word_timestamps=True, condition_on_previous_text=False, initial_prompt=PROMPT)
+    return [seg_dict(s, lo, 2) for s in part if s.text.strip()]
+
+
 def fill_gaps(audio, segs, duration):
-    added = []
-    for a, b in gaps(segs, duration):
-        lo = max(0.0, a - 0.5)
-        part, _ = model.transcribe(
-            audio[int(lo * 16000):int((b + 0.5) * 16000)], language="ur", beam_size=5,
-            vad_filter=False, no_speech_threshold=None,  # the filters that dropped real speech in pass 1
-            word_timestamps=True, condition_on_previous_text=False, initial_prompt=PROMPT)
-        added += [seg_dict(s, lo, 2) for s in part if s.text.strip()]
-    print("pass 2:", len(gaps(segs, duration)), "gaps,", len(added), "segments added", flush=True)
-    return sorted(segs + added, key=lambda s: s["start"])
+    holes = gaps(segs, duration)
+    added = [x for a, b in holes for x in redo(audio, a, b)]
+    out, replaced = [], 0
+    for s in segs:
+        new = redo(audio, s["start"], s["end"]) if is_slow(s) else []
+        if sum(len(x["words"]) for x in new) > len(s["words"]):
+            out += new
+            replaced += 1
+        else:
+            out.append(s)
+    print(f"pass 2: {len(holes)} gaps ({len(added)} segments added), {replaced} slow segments replaced", flush=True)
+    return sorted(out + added, key=lambda s: s["start"])
 
 
 print("loading model", flush=True)
