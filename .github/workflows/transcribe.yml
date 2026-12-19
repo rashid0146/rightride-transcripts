@@ -1,0 +1,79 @@
+# Whisper large-v3, one job per video, up to 20 at once (public repo: free 4-core runners, no minute limit).
+# Audio is attached to a release encrypted (<video id>.m4a.enc), because it is other people's content;
+# only this workflow holds the key (secret AUDIO_KEY). Transcripts are public.
+name: Transcribe
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release tag holding the encrypted audio"
+        required: true
+        default: audio-batch-1
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  RELEASE: ${{ inputs.release }}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      # Videos already transcribed are left out, so a batch can be rerun safely.
+      - id: ids
+        run: |
+          ids=$(gh release view "$RELEASE" --json assets --jq '.assets[].name' | sed -n 's/\.m4a\.enc$//p' \
+                | while read id; do [ -f "transcripts/whisper/$id.json" ] || echo "$id"; done | jq -Rcn '[inputs]')
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"; echo "$ids"
+  transcribe:
+    needs: list
+    if: needs.list.outputs.ids != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        id: ${{ fromJson(needs.list.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-large-v3
+      - run: pip install faster-whisper==1.1.1 requests imageio-ffmpeg
+      - run: |
+          mkdir audio
+          gh release download "$RELEASE" --pattern "${{ matrix.id }}.m4a.enc" --output audio.enc
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass env:AUDIO_KEY -in audio.enc -out "audio/${{ matrix.id }}.m4a"
+          rm audio.enc
+        env:
+          AUDIO_KEY: ${{ secrets.AUDIO_KEY }}
+      - run: python -u scripts/transcribe.py audio/*.m4a
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t-${{ matrix.id }}
+          path: transcripts/whisper/${{ matrix.id }}.json
+  # One commit for the whole batch: parallel jobs pushing at once would collide.
+  save:
+    needs: transcribe
+    if: always() && needs.transcribe.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: t-*
+          path: transcripts/whisper
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add transcripts/whisper
+          git diff --cached --quiet || git commit -m "Whisper transcripts from $RELEASE"
+          git pull --rebase && git push
