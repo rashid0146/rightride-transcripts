@@ -1,0 +1,255 @@
+{
+ "video_id": "n2sk4xvj1SI",
+ "engine": "faster-whisper large-v3 int8",
+ "language": "ur",
+ "duration_s": 347.3,
+ "prompt": "الیکٹرک اسکوٹی، بیٹری، چارجنگ، رینج، کلومیٹر، Evee, Yadea, Metro, Vlektra, Jolta, Okla, Crown, Jinpeng, Revoo, Eveon, United, lithium, graphene, km, warranty, showroom.",
+ "segments": [
+  {
+   "start": 28.58,
+   "end": 29.98,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.544,
+   "no_speech_prob": 0.646,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 28.58,
+     "end": 29.98,
+     "p": 0.697
+    }
+   ]
+  },
+  {
+   "start": 58.58,
+   "end": 59.98,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.489,
+   "no_speech_prob": 0.845,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 58.58,
+     "end": 59.98,
+     "p": 0.661
+    }
+   ]
+  },
+  {
+   "start": 88.58,
+   "end": 89.98,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.389,
+   "no_speech_prob": 0.88,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 88.58,
+     "end": 89.98,
+     "p": 0.685
+    }
+   ]
+  },
+  {
+   "start": 118.58,
+   "end": 119.98,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.488,
+   "no_speech_prob": 0.902,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 118.58,
+     "end": 119.98,
+     "p": 0.687
+    }
+   ]
+  },
+  {
+   "start": 148.58,
+   "end": 149.98,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.4,
+   "no_speech_prob": 0.944,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 148.58,
+     "end": 149.98,
+     "p": 0.715
+    }
+   ]
+  },
+  {
+   "start": 178.58,
+   "end": 179.98,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.329,
+   "no_speech_prob": 0.934,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 178.58,
+     "end": 179.98,
+     "p": 0.762
+    }
+   ]
+  },
+  {
+   "start": 208.58,
+   "end": 209.98,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.403,
+   "no_speech_prob": 0.899,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 208.58,
+     "end": 209.98,
+     "p": 0.746
+    }
+   ]
+  },
+  {
+   "start": 238.58,
+   "end": 239.98,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.412,
+   "no_speech_prob": 0.945,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 238.58,
+     "end": 239.98,
+     "p": 0.712
+    }
+   ]
+  },
+  {
+   "start": 268.58,
+   "end": 269.98,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.44,
+   "no_speech_prob": 0.931,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 268.58,
+     "end": 269.98,
+     "p": 0.718
+    }
+   ]
+  },
+  {
+   "start": 283.36,
+   "end": 284.76,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.365,
+   "no_speech_prob": 0.941,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 283.36,
+     "end": 284.76,
+     "p": 0.638
+    }
+   ]
+  },
+  {
+   "start": 285.78,
+   "end": 286.36,
+   "text": "ملتے ہیں",
+   "pass": 1,
+   "avg_logprob": -0.647,
+   "no_speech_prob": 0.236,
+   "compression_ratio": 0.62,
+   "words": [
+    {
+     "w": " ملتے",
+     "start": 285.78,
+     "end": 286.32,
+     "p": 0.482
+    },
+    {
+     "w": " ہیں",
+     "start": 286.32,
+     "end": 286.36,
+     "p": 0.954
+    }
+   ]
+  },
+  {
+   "start": 285.86,
+   "end": 286.34,
+   "text": "لاؤویو",
+   "pass": 2,
+   "avg_logprob": -0.758,
+   "no_speech_prob": 0.215,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " لاؤویو",
+     "start": 285.86,
+     "end": 286.34,
+     "p": 0.452
+    }
+   ]
+  },
+  {
+   "start": 344.44,
+   "end": 345.84,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.367,
+   "no_speech_prob": 0.953,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 344.44,
+     "end": 345.84,
+     "p": 0.694
+    }
+   ]
+  },
+  {
+   "start": 345.86,
+   "end": 347.3,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.278,
+   "no_speech_prob": 0.834,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 345.86,
+     "end": 347.3,
+     "p": 0.702
+    }
+   ]
+  }
+ ],
+ "gaps_filled": true,
+ "no_speech": false
+}
