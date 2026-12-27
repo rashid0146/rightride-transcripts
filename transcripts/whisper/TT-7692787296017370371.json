@@ -1,0 +1,113 @@
+{
+ "video_id": "TT-7692787296017370371",
+ "engine": "faster-whisper large-v3 int8",
+ "language": "ur",
+ "duration_s": 162.4,
+ "prompt": "الیکٹرک اسکوٹی، بیٹری، چارجنگ، رینج، کلومیٹر، Evee, Yadea, Metro, Vlektra, Jolta, Okla, Crown, Jinpeng, Revoo, Eveon, United, lithium, graphene, km, warranty, showroom.",
+ "segments": [
+  {
+   "start": 17.02,
+   "end": 18.42,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.367,
+   "no_speech_prob": 0.272,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 17.02,
+     "end": 18.42,
+     "p": 0.859
+    }
+   ]
+  },
+  {
+   "start": 48.6,
+   "end": 50.0,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.262,
+   "no_speech_prob": 0.763,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 48.6,
+     "end": 50.0,
+     "p": 0.855
+    }
+   ]
+  },
+  {
+   "start": 80.5,
+   "end": 81.9,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.253,
+   "no_speech_prob": 0.766,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 80.5,
+     "end": 81.9,
+     "p": 0.862
+    }
+   ]
+  },
+  {
+   "start": 118.5,
+   "end": 119.0,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.228,
+   "no_speech_prob": 0.8,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 118.5,
+     "end": 119.2,
+     "p": 0.878
+    }
+   ]
+  },
+  {
+   "start": 136.0,
+   "end": 137.4,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.231,
+   "no_speech_prob": 0.789,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 136.0,
+     "end": 137.4,
+     "p": 0.858
+    }
+   ]
+  },
+  {
+   "start": 159.5,
+   "end": 160.9,
+   "text": "موسیقی",
+   "pass": 2,
+   "avg_logprob": -0.285,
+   "no_speech_prob": 0.714,
+   "compression_ratio": 0.57,
+   "words": [
+    {
+     "w": " موسیقی",
+     "start": 159.5,
+     "end": 160.9,
+     "p": 0.775
+    }
+   ]
+  }
+ ],
+ "gaps_filled": true,
+ "no_speech": false
+}
